@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Second Souk Morocc — Créations artisanales</title>
+  <style>
+    :root {
+      --cream: #f6f0e7;
+      --ink: #28251f;
+      --rust: #a84f36;
+      --olive: #6b7053;
+      --sand: #dfd0b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 7%;
+      border-bottom: 1px solid #ded5c9;
+    }
+
+    .logo {
+      color: var(--ink);
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      text-decoration: none;
+      letter-spacing: .03em;
+    }
+
+    nav { display: flex; gap: 24px; align-items: center; }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .95rem;
+    }
+
+    .hero {
+      min-height: 500px;
+      padding: 90px 7%;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(30, 25, 20, .72), rgba(30, 25, 20, .12)),
+        linear-gradient(135deg, #937459, #c9aa82 48%, #575440);
+      color: white;
+    }
+
+    .hero-content { max-width: 570px; }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .78rem;
+    }
+
+    h1 {
+      font: 400 clamp(2.7rem, 6vw, 5rem)/1.05 Georgia, serif;
+      margin: 18px 0;
+    }
+
+    .hero p {
+      max-width: 470px;
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 14px 22px;
+      background: var(--rust);
+      color: white;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      font-size: .95rem;
+    }
+
+    section { padding: 74px 7%; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin: 0;
+      font: 400 clamp(2rem, 4vw, 3rem) Georgia, serif;
+    }
+
+    .section-heading p { margin: 0; color: #6a655c; }
+
+    .categories, .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .category {
+      min-height: 180px;
+      padding: 22px;
+      display: flex;
+      align-items: end;
+      color: white;
+      text-decoration: none;
+      font: 1.5rem Georgia, serif;
+      background: linear-gradient(145deg, #9a6b4c, #554b3b);
+    }
+
+    .category:nth-child(2) { background: linear-gradient(145deg, #777858, #45483b); }
+    .category:nth-child(3) { background: linear-gradient(145deg, #bd8767, #72483a); }
+    .category:nth-child(4) { background: linear-gradient(145deg, #93836a, #4e5143); }
+
+    .product-image {
+      height: 260px;
+      display: grid;
+      place-items: center;
+      color: #6c6256;
+      background: repeating-linear-gradient(
+        45deg, #e4d4bd, #e4d4bd 12px, #d5bea0 12px, #d5bea0 24px
+      );
+      font-size: .9rem;
+    }
+
+    .product-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: start;
+      margin-top: 13px;
+    }
+
+    .product-info h3 { margin: 0 0 6px; font: 1.2rem Georgia, serif; }
+    .product-info p { margin: 0; color: #6a655c; font-size: .9rem; }
+    .price { white-space: nowrap; font-size: .9rem; }
+
+    .add-button {
+      margin-top: 12px;
+      padding: 10px 14px;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid #9b8b76;
+      cursor: pointer;
+    }
+
+    .story {
+      background: #e9dfd0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .story p {
+      max-width: 620px;
+      color: #554f46;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .story-mark {
+      min-height: 270px;
+      display: grid;
+      place-items: center;
+      background: var(--olive);
+      color: white;
+      font: 2rem Georgia, serif;
+      text-align: center;
+      padding: 30px;
+    }
+
+    footer {
+      padding: 30px 7%;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: var(--ink);
+      color: white;
+    }
+
+    footer a { color: white; }
+
+    @media (max-width: 760px) {
+      header { align-items: flex-start; gap: 18px; flex-direction: column; }
+      nav { gap: 15px; flex-wrap: wrap; }
+      .hero { min-height: 430px; }
+      .categories, .products { grid-template-columns: repeat(2, 1fr); }
+      .story { grid-template-columns: 1fr; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 440px) {
+      .categories, .products { grid-template-columns: 1fr; }
+      .product-image { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="#">Second Souk Morocc</a>
+    <nav aria-label="Navigation principale">
+      <a href="#collection">La collection</a>
+      <a href="#histoire">Notre histoire</a>
+      <a href="#contact">Contact</a>
+      <a href="#collection">Panier (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Créations artisanales marocaines</span>
+        <h1>Chaque pièce a son histoire.</h1>
+        <p>
+          Des pièces uniques, confectionnées à la main au Maroc par des femmes
+          marocaines. Des motifs singuliers, des couleurs vivantes et une
+          nouvelle vie pour chaque création.
+        </p>
+        <a class="button" href="#collection">Découvrir la collection</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="categories-title">
+      <div class="section-heading">
+        <h2 id="categories-title">Explorer la collection</h2>
+        <p>Des créations uniques, faites à la main.</p>
+      </div>
+      <div class="categories">
+        <a class="category" href="#collection">Vestes</a>
+        <a class="category" href="#collection">Gilets</a>
+        <a class="category" href="#collection">Babouches</a>
+        <a class="category" href="#collection">Sacs & pochettes</a>
+      </div>
+    </section>
+
+    <section id="collection">
+      <div class="section-heading">
+        <h2>Quelques créations</h2>
+        <p>Chaque pièce est unique.</p>
+      </div>
+      <div class="products">
+        <article>
+          <div class="product-image">Photo du produit à ajouter</div>
+          <div class="product-info">
+            <div><h3>Veste artisanale</h3><p>Pièce unique</p></div>
+            <span class="price">Prix à définir</span>
+          </div>
+          <button class="add-button" onclick="addToCart()">Ajouter au panier</button>
+        </article>
+
+        <article>
+          <div class="product-image">Photo du produit à ajouter</div>
+          <div class="product-info">
+            <div><h3>Gilet artisanal</h3><p>Pièce unique</p></div>
+            <span class="price">Prix à définir</span>
+          </div>
+          <button class="add-button" onclick="addToCart()">Ajouter au panier</button>
+        </article>
+
+        <article>
+          <div class="product-image">Photo du produit à ajouter</div>
+          <div class="product-info">
+            <div><h3>Babouches marocaines</h3><p>Pièce unique</p></div>
+            <span class="price">Prix à définir</span>
+          </div>
+          <button class="add-button" onclick="addToCart()">Ajouter au panier</button>
+        </article>
+
+        <article>
+          <div class="product-image">Photo du produit à ajouter</div>
+          <div class="product-info">
+            <div><h3>Pochette artisanale</h3><p>Pièce unique</p></div>
+            <span class="price">Prix à définir</span>
+          </div>
+          <button class="add-button" onclick="addToCart()">Ajouter au panier</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="histoire">
+      <div>
+        <span class="eyebrow">Notre histoire</span>
+        <h2>Un savoir-faire, une nouvelle vie.</h2>
+        <p>
+          Chez Second Souk Morocc, chaque création est confectionnée à la main
+          au Maroc par des femmes marocaines. Chaque pièce possède ses propres
+          motifs et couleurs, et raconte une histoire qui lui est propre.
+        </p>
+      </div>
+      <div class="story-mark">Fait main au Maroc.<br>Chaque pièce a son histoire.</div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <span>Second Souk Morocc</span>
+    <span>Pour toute question : <a href="mailto:contact@example.com">contact@example.com</a></span>
+    <span>© 2026</span>
+  </footer>
+
+  <script>
+    let cartCount = 0;
+
+    function addToCart() {
+      cartCount += 1;
+      document.getElementById("cart-count").textContent = cartCount;
+    }
+  </script>
+
+</body>
+</html>
